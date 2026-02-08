@@ -9,7 +9,11 @@
         span.innerHTML = newStr;
         newStr = span.textContent;
       }
-      newStr = newStr.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+      newStr = newStr
+        .replace(/[‘’]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/\s+/g, " ")
+        .trim();
 
       if (options.titlecase) {
         newStr = newStr

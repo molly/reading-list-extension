@@ -27,7 +27,6 @@ const book = [
     fieldName: "author",
     label: "Author",
     type: "TextField",
-    required: true,
     readOnly: true
   },
   {

@@ -17,14 +17,27 @@ const book = [
   {
     fieldName: "author",
     label: "Author",
-    type: "TextField",
-    required: true
+    type: "TextField"
   },
   {
-    fieldName: "editor",
-    label: "Editor",
-    type: "TextField",
-    importance: "secondary"
+    fieldName: "othersGroup",
+    type: "group",
+    fields: [
+      {
+        fieldName: "editor",
+        label: "Editor",
+        type: "TextField",
+        importance: "secondary",
+        sx: { mr: "16px", flexGrow: 1 }
+      },
+      {
+        fieldName: "translator",
+        label: "Translator",
+        type: "TextField",
+        importance: "secondary",
+        sx: { flexGrow: 1 }
+      }
+    ]
   },
   {
     fieldName: "imageSrc",
@@ -103,8 +116,20 @@ const book = [
         fieldName: "pages",
         type: "IntField",
         importance: "secondary",
-        sx: { flexGrow: 1 },
+        sx: { mr: "16px", width: "80px" },
         validate: isValidInt
+      },
+      {
+        label: "Format",
+        fieldName: "format",
+        type: "SelectField",
+        options: [
+          { value: "digital", text: "Digital" },
+          { value: "print", text: "Print" },
+          { value: "audio", text: "Audio" }
+        ],
+        sx: { flexGrow: 1 },
+        default: "digital"
       }
     ]
   },

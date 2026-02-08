@@ -5,7 +5,7 @@ export const addEntry = async (type, entry) => {
     if (type === "book") {
       await client.post("/feed/book", entry, { withCredentials: true });
     } else if (type === "bookUpdate") {
-      await client.post("/field/bookUpdate", entry, { withCredentials: true });
+      await client.post("/feed/bookUpdate", entry, { withCredentials: true });
     } else {
       await client.post("/entry", { type, entry }, { withCredentials: true });
     }
