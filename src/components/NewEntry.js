@@ -158,7 +158,11 @@ export default function NewEntry({ setIsLoggedIn }) {
         setIsLoggedIn(false);
       } else {
         setSaveStatus("error");
-        setSaveError(error.message);
+        setSaveError(
+          typeof error.message === "string"
+            ? error.message
+            : "Something went wrong saving this entry."
+        );
       }
     } else {
       setSaveStatus("success");
